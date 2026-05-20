@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Tips Every Beginner Wishes They Knew Earlier — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810; --purple: #a855f7; --purple-dim: #7c3aed;
+      --purple-glow: rgba(168,85,247,0.15); --cyan: #22d3ee;
+      --white: #f0f0ff; --gray: #8888aa; --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(8,8,16,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; background: linear-gradient(135deg, var(--purple), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-back:hover { color: var(--purple); }
+    article { max-width: 720px; margin: 0 auto; padding: 10rem 2rem 8rem; }
+    .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.25rem 0.7rem; background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.15); border-radius: 3px; color: var(--purple); letter-spacing: 0.05em; }
+    .post-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .post-subtitle { font-size: 1.1rem; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem; }
+    .post-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray); letter-spacing: 0.08em; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 3rem; }
+    .post-meta span { color: var(--cyan); }
+    .post-body h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+    .post-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.8rem; color: var(--purple); }
+    .post-body p { font-size: 1rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; }
+    .post-body strong { color: var(--white); font-weight: 500; }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--gray); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+    .post-body li { margin-bottom: 0.4rem; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.8rem; background: rgba(168,85,247,0.1); padding: 0.15rem 0.4rem; border-radius: 3px; color: var(--cyan); }
+    .post-body pre { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+    .post-body pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.6; color: var(--white); }
+    .post-divider { width: 40px; height: 1px; background: var(--purple); margin: 2.5rem 0; }
+    .post-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--purple); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; }
+    .back-link:hover { opacity: 0.7; }
+    .connect-links { display: flex; gap: 1rem; }
+    .connect-link { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray); text-decoration: none; border: 1px solid var(--glass-border); padding: 0.4rem 0.9rem; border-radius: 4px; transition: all 0.3s; }
+    .connect-link:hover { border-color: var(--purple); color: var(--purple); }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--glass-border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray); letter-spacing: 0.08em; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+    @media (max-width: 768px) { nav { padding: 1rem 2rem; } article { padding: 8rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="index.html" class="nav-back">← All Posts</a>
+</nav>
+<article>
+  <div class="post-tags">
+    <span class="tag">Python</span>
+    <span class="tag">Beginners</span>
+    <span class="tag">Clean Code</span>
+    <span class="tag">Tips</span>
+  </div>
+  <h1 class="post-title">Python Tips Every Beginner Wishes They Knew Earlier</h1>
+  <p class="post-subtitle">Small habits and built-in features that make your Python cleaner, faster, and more Pythonic</p>
+  <div class="post-meta">Sanskruti Varade · <span>Python</span> · ~6 min read</div>
+
+  <div class="post-body">
+    <p>When I started learning Python, I wrote code that worked — but looked nothing like what experienced developers wrote. Same logic, same output, but theirs was half the length and twice as readable.</p>
+    <p>The gap wasn't intelligence. It was familiarity with the language's built-in features and idioms. These are the tips I wish someone had handed me on day one.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>1. Use List Comprehensions Instead of Loops</h2>
+    <pre><code># The long way
+squares = []
+for n in range(10):
+    squares.append(n ** 2)
+
+# The Pythonic way
+squares = [n ** 2 for n in range(10)]
+
+# With condition
+even_squares = [n ** 2 for n in range(10) if n % 2 == 0]</code></pre>
+    <p>Rule of thumb: if you're creating a new list by transforming or filtering another, a list comprehension is almost always cleaner.</p>
+
+    <h2>2. Unpack Variables Instead of Indexing</h2>
+    <pre><code># Don't do this
+point = (10, 20)
+x = point[0]
+y = point[1]
+
+# Do this
+x, y = point
+
+# Extended unpacking
+first, *rest = [1, 2, 3, 4, 5]
+# first = 1, rest = [2, 3, 4, 5]</code></pre>
+
+    <h2>3. Use enumerate When You Need Index + Value</h2>
+    <pre><code># Don't do this
+for i in range(len(items)):
+    print(i, items[i])
+
+# Do this
+for i, item in enumerate(items):
+    print(i, item)</code></pre>
+
+    <h2>4. Use zip to Iterate Over Multiple Lists</h2>
+    <pre><code># Don't do this
+for i in range(len(names)):
+    print(names[i], scores[i])
+
+# Do this
+for name, score in zip(names, scores):
+    print(name, score)</code></pre>
+
+    <h2>5. Use F-Strings for String Formatting</h2>
+    <pre><code># Old ways
+print("Hello, %s. You are %d." % (name, age))
+print("Hello, {}. You are {}.".format(name, age))
+
+# F-strings (Python 3.6+) — cleanest
+print(f"Hello, {name}. You are {age}.")
+print(f"Result: {2 ** 10}")        # Result: 1024
+print(f"Name: {name.upper()}")</code></pre>
+
+    <h2>6. Use defaultdict and Counter from collections</h2>
+    <pre><code># Word counting the hard way
+word_count = {}
+for word in words:
+    if word not in word_count:
+        word_count[word] = 0
+    word_count[word] += 1
+
+# Word counting with Counter
+from collections import Counter
+word_count = Counter(words)
+
+# Grouping with defaultdict
+from collections import defaultdict
+groups = defaultdict(list)
+for item in items:
+    groups[item.category].append(item)</code></pre>
+
+    <h2>7. Use _ for Values You Don't Need</h2>
+    <pre><code># Ignoring the second value
+name, _ = ("Nidhi", 22)
+
+# Looping n times without using the index
+for _ in range(5):
+    print("hello")</code></pre>
+
+    <h2>8. Use any() and all() Instead of Manual Loops</h2>
+    <pre><code># Manual loop
+found = False
+for item in items:
+    if item > 10:
+        found = True
+        break
+
+# Pythonic
+found = any(item > 10 for item in items)
+all_valid = all(item > 0 for item in items)</code></pre>
+
+    <h2>9. Avoid Mutable Default Arguments</h2>
+    <pre><code># WRONG — list is shared across all calls
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+# CORRECT
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</code></pre>
+    <p>Default arguments are evaluated <strong>once at function definition</strong>, not at each call. Mutable defaults persist across calls — use <code>None</code> as the default instead.</p>
+
+    <h2>10. Use Context Managers for File Handling</h2>
+    <pre><code># Don't do this — easy to forget close()
+f = open("file.txt", "r")
+data = f.read()
+f.close()
+
+# Always do this
+with open("file.txt", "r") as f:
+    data = f.read()
+# File closes automatically, even if an exception occurs</code></pre>
+
+    <h2>The Bigger Picture</h2>
+    <p>These tips share a common thread: <strong>Python is designed to be expressive.</strong> When something feels unnecessarily verbose or repetitive, there's usually a built-in that handles it better. The habit to build is asking "does Python already have something for this?" before writing it yourself.</p>
+    <p>The answer, more often than not, is yes.</p>
+  </div>
+
+  <div class="post-footer">
+    <a href="index.html" class="back-link">← Back to Blog</a>
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/varades" class="connect-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/enveeee" class="connect-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</article>
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>

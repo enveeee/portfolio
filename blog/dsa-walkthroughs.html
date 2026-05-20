@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Problem Walkthroughs — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810; --purple: #a855f7; --purple-dim: #7c3aed;
+      --purple-glow: rgba(168,85,247,0.15); --cyan: #22d3ee;
+      --white: #f0f0ff; --gray: #8888aa; --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(8,8,16,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; background: linear-gradient(135deg, var(--purple), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-back:hover { color: var(--purple); }
+    article { max-width: 720px; margin: 0 auto; padding: 10rem 2rem 8rem; }
+    .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.25rem 0.7rem; background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.15); border-radius: 3px; color: var(--purple); letter-spacing: 0.05em; }
+    .post-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .post-subtitle { font-size: 1.1rem; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem; }
+    .post-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray); letter-spacing: 0.08em; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 3rem; }
+    .post-meta span { color: var(--cyan); }
+    .post-body h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+    .post-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.8rem; color: var(--purple); }
+    .post-body p { font-size: 1rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; }
+    .post-body strong { color: var(--white); font-weight: 500; }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--gray); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+    .post-body li { margin-bottom: 0.4rem; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.8rem; background: rgba(168,85,247,0.1); padding: 0.15rem 0.4rem; border-radius: 3px; color: var(--cyan); }
+    .post-body pre { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
+    .post-body pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.6; color: var(--white); }
+    .post-divider { width: 40px; height: 1px; background: var(--purple); margin: 2.5rem 0; }
+    .post-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--purple); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; }
+    .back-link:hover { opacity: 0.7; }
+    .connect-links { display: flex; gap: 1rem; }
+    .connect-link { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray); text-decoration: none; border: 1px solid var(--glass-border); padding: 0.4rem 0.9rem; border-radius: 4px; transition: all 0.3s; }
+    .connect-link:hover { border-color: var(--purple); color: var(--purple); }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--glass-border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray); letter-spacing: 0.08em; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+    @media (max-width: 768px) { nav { padding: 1rem 2rem; } article { padding: 8rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="index.html" class="nav-back">← All Posts</a>
+</nav>
+<article>
+  <div class="post-tags">
+    <span class="tag">DSA</span>
+    <span class="tag">Python</span>
+    <span class="tag">Interview Prep</span>
+    <span class="tag">Problem Solving</span>
+  </div>
+  <h1 class="post-title">DSA Problem Walkthroughs — How I Actually Think Through Coding Problems</h1>
+  <p class="post-subtitle">Not just solutions — the reasoning process behind them, from brute force to optimal</p>
+  <div class="post-meta">Sanskruti Varade · <span>Interview Prep</span> · ~7 min read</div>
+
+  <div class="post-body">
+    <p>Most DSA tutorials show you the answer. They present a clean, optimal solution, walk through the code line by line, and call it done. That's useful — but it skips the most important part: how do you arrive at that solution when you're staring at a blank screen in an interview?</p>
+    <p>This post is about the <strong>thinking process</strong>, not just the output. I'll walk through three problems — one from each of the most common interview categories — and show exactly how I reason from first principles to an optimal solution.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>Problem 1: Two Sum (Arrays + Hashing)</h2>
+    <p>Given an array of integers and a target, return the indices of two numbers that add up to the target.</p>
+    <h3>Step 1 — Brute force first</h3>
+    <p>Always start here. Two nested loops, check every pair:</p>
+    <pre><code>def two_sum_brute(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]</code></pre>
+    <p>Time complexity: O(n²). Works, but won't pass large inputs.</p>
+    <h3>Step 2 — Identify the bottleneck</h3>
+    <p>The inner loop is doing repeated lookups. What data structure gives us O(1) lookup? A hash map.</p>
+    <h3>Step 3 — Reframe the problem</h3>
+    <p>Instead of "find two numbers that sum to target," think: "for each number, check if its complement (<code>target - num</code>) already exists in what I've seen so far."</p>
+    <pre><code>def two_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i</code></pre>
+    <p>Time complexity: O(n). One pass, one hash map. The insight: whenever you're doing repeated searches inside a loop, ask if a hash map can eliminate the inner scan.</p>
+
+    <h2>Problem 2: Longest Substring Without Repeating Characters (Sliding Window)</h2>
+    <p>Given a string, find the length of the longest substring without repeating characters.</p>
+    <h3>Step 1 — Recognize the pattern</h3>
+    <p>We're dealing with a contiguous sequence and a constraint (no repeats). This is the <strong>sliding window</strong> pattern.</p>
+    <h3>Step 2 — Build the window</h3>
+    <pre><code>def length_of_longest_substring(s):
+    char_index = {}
+    left = 0
+    max_len = 0
+
+    for right, char in enumerate(s):
+        if char in char_index and char_index[char] >= left:
+            left = char_index[char] + 1
+        char_index[char] = right
+        max_len = max(max_len, right - left + 1)
+
+    return max_len</code></pre>
+    <p>Time complexity: O(n). The key line is <code>char_index[char] >= left</code> — it ensures we only shrink the window based on characters inside the current window, not stale entries.</p>
+    <p>The insight: sliding window works on any problem asking for an optimal contiguous subarray or substring under a constraint.</p>
+
+    <h2>Problem 3: Climbing Stairs (Dynamic Programming)</h2>
+    <p>You can climb 1 or 2 steps at a time. How many distinct ways can you reach the nth step?</p>
+    <h3>Step 1 — Think recursively first</h3>
+    <p>To reach step n, you either came from step n-1 or step n-2. So <code>ways(n) = ways(n-1) + ways(n-2)</code> — that's just Fibonacci.</p>
+    <h3>Step 2 — Optimize space</h3>
+    <p>You only ever need the last two values:</p>
+    <pre><code>def climb_stairs(n):
+    if n <= 2:
+        return n
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, a + b
+    return b</code></pre>
+    <p>O(n) time, O(1) space. The insight: DP problems follow the same arc — recursive intuition → memoization → bottom-up iteration → space optimization.</p>
+
+    <h2>The Meta-Framework I Use for Every Problem</h2>
+    <ol>
+      <li><strong>Understand before coding</strong> — Restate the problem. Identify input/output. Ask about edge cases.</li>
+      <li><strong>Brute force out loud</strong> — Never jump to optimal. Shows structured thinking and gives a correctness baseline.</li>
+      <li><strong>Identify the bottleneck</strong> — Repeated scanning → hash map. Redundant subproblems → DP. Sorted data → binary search. Contiguous constraint → sliding window.</li>
+      <li><strong>Code the optimized solution</strong> — Only after reasoning through the approach verbally.</li>
+      <li><strong>Test with examples</strong> — Happy path first, then edge cases.</li>
+    </ol>
+
+    <h2>Patterns Worth Drilling</h2>
+    <ul>
+      <li>Two pointers — sorted arrays, palindromes, pair sums</li>
+      <li>Sliding window — substring/subarray problems with constraints</li>
+      <li>Hash map for O(1) lookup — any "have I seen this before" problem</li>
+      <li>BFS/DFS on graphs and trees — traversal, shortest path, connected components</li>
+      <li>Dynamic programming — optimization problems with overlapping subproblems</li>
+      <li>Binary search — not just on sorted arrays, but on answer spaces</li>
+    </ul>
+    <p>One problem per pattern per day is more effective than grinding 10 random problems.</p>
+
+    <h2>A Note on Language Choice</h2>
+    <p>I solve in Python for interviews. The syntax is concise, collections are built-in, and you spend less time on boilerplate. <code>collections.defaultdict</code>, <code>heapq</code>, and <code>collections.deque</code> cover 80% of what you need beyond basic arrays and hash maps.</p>
+  </div>
+
+  <div class="post-footer">
+    <a href="index.html" class="back-link">← Back to Blog</a>
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/varades" class="connect-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/enveeee" class="connect-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</article>
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building an Intelligent Honeypot with Generative AI — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810; --purple: #a855f7; --purple-dim: #7c3aed;
+      --purple-glow: rgba(168,85,247,0.15); --cyan: #22d3ee;
+      --white: #f0f0ff; --gray: #8888aa; --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 4rem; display: flex;
+      justify-content: space-between; align-items: center;
+      background: rgba(8,8,16,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--purple); }
+
+    article {
+      max-width: 720px; margin: 0 auto;
+      padding: 10rem 2rem 8rem;
+    }
+
+    .post-tags {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      padding: 0.25rem 0.7rem;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.15);
+      border-radius: 3px; color: var(--purple); letter-spacing: 0.05em;
+    }
+
+    .post-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+
+    .post-subtitle {
+      font-size: 1.1rem; color: var(--gray);
+      font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem;
+    }
+
+    .post-meta {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--gray); letter-spacing: 0.08em;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 3rem;
+    }
+    .post-meta span { color: var(--cyan); }
+
+    .post-body h2 {
+      font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 700; margin: 2.5rem 0 1rem;
+      color: var(--white);
+    }
+
+    .post-body h3 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 600; margin: 2rem 0 0.8rem; color: var(--purple);
+    }
+
+    .post-body p {
+      font-size: 1rem; color: var(--gray);
+      line-height: 1.8; font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .post-body strong { color: var(--white); font-weight: 500; }
+
+    .post-body ul, .post-body ol {
+      margin: 1rem 0 1.5rem 1.5rem; color: var(--gray);
+      font-size: 0.95rem; line-height: 1.8; font-weight: 300;
+    }
+
+    .post-body li { margin-bottom: 0.4rem; }
+
+    .post-body code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: rgba(168,85,247,0.1); padding: 0.15rem 0.4rem;
+      border-radius: 3px; color: var(--cyan);
+    }
+
+    .post-body pre {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px; padding: 1.5rem;
+      overflow-x: auto; margin: 1.5rem 0;
+    }
+
+    .post-body pre code {
+      background: none; padding: 0;
+      font-size: 0.82rem; line-height: 1.6; color: var(--white);
+    }
+
+    .post-divider {
+      width: 40px; height: 1px;
+      background: var(--purple); margin: 2.5rem 0;
+    }
+
+    .post-footer {
+      margin-top: 4rem; padding-top: 2rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .back-link {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--purple); text-decoration: none;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.7; }
+
+    .connect-links { display: flex; gap: 1rem; }
+    .connect-link {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--gray); text-decoration: none;
+      border: 1px solid var(--glass-border); padding: 0.4rem 0.9rem;
+      border-radius: 4px; transition: all 0.3s;
+    }
+    .connect-link:hover { border-color: var(--purple); color: var(--purple); }
+
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--glass-border);
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--gray); letter-spacing: 0.08em;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 2rem; }
+      article { padding: 8rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="index.html" class="nav-back">← All Posts</a>
+</nav>
+
+<article>
+  <div class="post-tags">
+    <span class="tag">Cybersecurity</span>
+    <span class="tag">Generative AI</span>
+    <span class="tag">Python</span>
+    <span class="tag">Research</span>
+  </div>
+
+  <h1 class="post-title">Building an Intelligent Honeypot with Generative AI</h1>
+  <p class="post-subtitle">How I used LLMs to make decoy systems that actually think back</p>
+
+  <div class="post-meta">
+    Sanskruti Varade · <span>RTCSA 2026</span> · ~6 min read
+  </div>
+
+  <div class="post-body">
+    <p>Most honeypots are static. They sit quietly on a network, pretending to be vulnerable systems, and log whatever an attacker does. That works — but only up to a point. A skilled attacker can fingerprint a traditional honeypot within minutes and simply walk away.</p>
+    <p>What if the honeypot could adapt? What if it could respond intelligently, keep the attacker engaged, and extract more actionable threat intelligence in the process?</p>
+    <p>That's exactly the question I explored in my research paper <strong>"Building Intelligent Honeypots to Trap Hackers"</strong>, presented at RTCSA 2026, co-authored with Professor Archana Bendale and Professor Pawan Malani at K.K. Wagh College, Nashik.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>The Problem with Traditional Honeypots</h2>
+    <p>Conventional honeypots have three core weaknesses:</p>
+    <ul>
+      <li><strong>Static responses</strong> — They respond the same way every time, making them easy to identify through pattern recognition.</li>
+      <li><strong>No conversational depth</strong> — In SSH or HTTP-based traps, there's no believable back-and-forth that keeps an attacker probing.</li>
+      <li><strong>Limited intelligence extraction</strong> — They capture what an attacker did, but rarely why or what they were after.</li>
+    </ul>
+    <p>These limitations reduce their effectiveness against modern, sophisticated threat actors who use automated scanners and evasion techniques.</p>
+
+    <h2>The Core Idea: LLM-Powered Deception</h2>
+    <p>The central idea was simple but powerful — use a Large Language Model (LLM) to generate dynamic, contextually aware responses inside the honeypot environment.</p>
+    <p>Instead of hardcoded outputs, the honeypot consults an LLM to craft replies that:</p>
+    <ul>
+      <li>Mimic real system behavior convincingly</li>
+      <li>Adapt based on attacker inputs in real time</li>
+      <li>Maintain a believable "persona" (a misconfigured server, an exposed admin panel, etc.)</li>
+      <li>Subtly steer the attacker toward revealing their tools, techniques, and intent</li>
+    </ul>
+    <p>Think of it as a decoy that can hold a conversation.</p>
+
+    <h2>How It Works — Architecture Overview</h2>
+    <h3>1. Interaction Layer</h3>
+    <p>The entry point — an exposed service (SSH, HTTP, or a fake login portal) that an attacker interacts with. Every input the attacker sends is captured and forwarded.</p>
+    <h3>2. LLM Reasoning Layer</h3>
+    <p>The attacker's input is passed to an LLM with a carefully engineered system prompt. The prompt instructs the model to roleplay as a vulnerable system and respond in a way that is believable, consistent, and strategically deceptive — without tipping off the attacker.</p>
+    <h3>3. Logging & Analysis Layer</h3>
+    <p>Every exchange is logged with timestamps, attacker IP, session fingerprint, and extracted intent signals. Over time, this builds a rich threat intelligence dataset.</p>
+
+    <h2>Why Generative AI Changes the Game</h2>
+    <p>Before LLMs, building adaptive honeypots required hand-crafting finite state machines — mapping out every possible attacker move and a corresponding fake response. That's brittle and doesn't scale.</p>
+    <p>With an LLM in the loop, the honeypot gets:</p>
+    <ul>
+      <li><strong>Open-ended adaptability</strong> — It can handle inputs the designer never anticipated</li>
+      <li><strong>Natural language understanding</strong> — It can detect social engineering attempts, not just command injections</li>
+      <li><strong>Scalable deception</strong> — One well-tuned prompt can simulate dozens of different fake system personalities</li>
+    </ul>
+
+    <h2>Key Challenges We Encountered</h2>
+    <ul>
+      <li><strong>Prompt stability</strong> — Keeping the LLM in character under adversarial inputs required careful prompt engineering.</li>
+      <li><strong>Latency</strong> — Real attackers expect fast responses. Introducing an LLM call adds latency that can itself be a fingerprinting signal.</li>
+      <li><strong>Hallucination risk</strong> — An LLM might generate a response that's too detailed or technically inconsistent, potentially breaking the illusion.</li>
+    </ul>
+    <p>Each of these is an open research problem — and an opportunity for future work.</p>
+
+    <h2>What I Learned</h2>
+    <p>This research fundamentally changed how I think about cybersecurity. Defense isn't just about walls and filters — it's about <strong>information asymmetry</strong>. The goal is to know more about your attacker than they know about you.</p>
+    <p>Generative AI gives defenders a new tool to actively shape that asymmetry. A honeypot that can think, respond, and adapt doesn't just log attacks — it studies them.</p>
+
+    <h2>What's Next</h2>
+    <p>The natural next step is integrating real-time threat feeds (AbuseIPDB, VirusTotal) so the honeypot can cross-reference attacker IPs and adjust its behavior based on known threat profiles. I'm also exploring multi-session memory — giving the honeypot the ability to "remember" repeat attackers and deepen the deception over time.</p>
+  </div>
+
+  <div class="post-footer">
+    <a href="index.html" class="back-link">← Back to Blog</a>
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/varades" class="connect-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/enveeee" class="connect-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</article>
+
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>

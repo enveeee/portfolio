@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810;
+      --purple: #a855f7;
+      --purple-dim: #7c3aed;
+      --purple-glow: rgba(168,85,247,0.15);
+      --cyan: #22d3ee;
+      --white: #f0f0ff;
+      --gray: #8888aa;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(8,8,16,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--purple); }
+
+    .page-header {
+      padding: 10rem 8rem 4rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .page-label {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--purple);
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .page-title {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem;
+    }
+    .page-sub {
+      font-size: 1rem; color: var(--gray); font-weight: 300;
+      max-width: 500px; line-height: 1.7;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--purple), transparent);
+      margin: 1.5rem 0 3rem;
+    }
+
+    .blog-list {
+      padding: 0 8rem 8rem;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    .blog-item {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 2rem 2.5rem;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 2rem;
+      text-decoration: none; color: inherit;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .blog-item::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .blog-item:hover {
+      border-color: var(--purple);
+      transform: translateX(6px);
+      box-shadow: 0 20px 60px rgba(168,85,247,0.1);
+    }
+    .blog-item:hover::before { opacity: 1; }
+
+    .blog-item-tags {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+    }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.15);
+      border-radius: 3px; color: var(--purple);
+      letter-spacing: 0.05em;
+    }
+    .blog-item-title {
+      font-family: var(--font-display); font-size: 1.2rem;
+      font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;
+    }
+    .blog-item-sub {
+      font-size: 0.85rem; color: var(--gray);
+      font-weight: 300; line-height: 1.6;
+    }
+    .blog-item-meta {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--gray); text-align: right; white-space: nowrap;
+    }
+    .read-time { color: var(--cyan); display: block; margin-bottom: 0.3rem; }
+    .arrow {
+      font-size: 1.2rem; color: var(--purple);
+      display: block; margin-top: 0.5rem;
+      transition: transform 0.3s;
+    }
+    .blog-item:hover .arrow { transform: translateX(4px); }
+
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--glass-border);
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--gray); letter-spacing: 0.08em;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 2rem; }
+      .page-header { padding: 8rem 2rem 2rem; }
+      .blog-list { padding: 0 2rem 4rem; }
+      .blog-item { grid-template-columns: 1fr; }
+      .blog-item-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="../index.html" class="nav-back">← Back to Portfolio</a>
+</nav>
+
+<div class="page-header">
+  <p class="page-label">// Writing & Insights</p>
+  <h1 class="page-title">Blog</h1>
+  <div class="divider"></div>
+  <p class="page-sub">I write about Cybersecurity, AI/ML, Python, and software engineering — topics I actually build, not just read about.</p>
+</div>
+
+<div class="blog-list">
+
+  <a href="honeypot.html" class="blog-item">
+    <div>
+      <div class="blog-item-tags">
+        <span class="tag">Cybersecurity</span>
+        <span class="tag">Generative AI</span>
+        <span class="tag">Research</span>
+      </div>
+      <div class="blog-item-title">Building an Intelligent Honeypot with Generative AI</div>
+      <div class="blog-item-sub">How I used LLMs to make decoy systems that actually think back</div>
+    </div>
+    <div class="blog-item-meta">
+      <span class="read-time">~6 min read</span>
+      <span>RTCSA 2026</span>
+      <span class="arrow">→</span>
+    </div>
+  </a>
+
+  <a href="threat-visualizer.html" class="blog-item">
+    <div>
+      <div class="blog-item-tags">
+        <span class="tag">Cybersecurity</span>
+        <span class="tag">APIs</span>
+        <span class="tag">Data Visualization</span>
+      </div>
+      <div class="blog-item-title">Visualizing Cyber Threats in Real Time with AbuseIPDB & VirusTotal</div>
+      <div class="blog-item-sub">Building a dashboard that turns raw threat data into something you can actually see and act on</div>
+    </div>
+    <div class="blog-item-meta">
+      <span class="read-time">~5 min read</span>
+      <span>Project Deep Dive</span>
+      <span class="arrow">→</span>
+    </div>
+  </a>
+
+  <a href="rag-system.html" class="blog-item">
+    <div>
+      <div class="blog-item-tags">
+        <span class="tag">AI/ML</span>
+        <span class="tag">Python</span>
+        <span class="tag">LLMs</span>
+        <span class="tag">RAG</span>
+      </div>
+      <div class="blog-item-title">Building a RAG-Based Document Q&A System with Python</div>
+      <div class="blog-item-sub">How Retrieval-Augmented Generation turns a static PDF into a system you can have a conversation with</div>
+    </div>
+    <div class="blog-item-meta">
+      <span class="read-time">~6 min read</span>
+      <span>Architecture</span>
+      <span class="arrow">→</span>
+    </div>
+  </a>
+
+  <a href="dsa-walkthroughs.html" class="blog-item">
+    <div>
+      <div class="blog-item-tags">
+        <span class="tag">DSA</span>
+        <span class="tag">Python</span>
+        <span class="tag">Interview Prep</span>
+      </div>
+      <div class="blog-item-title">DSA Problem Walkthroughs — How I Actually Think Through Coding Problems</div>
+      <div class="blog-item-sub">Not just solutions — the reasoning process behind them, from brute force to optimal</div>
+    </div>
+    <div class="blog-item-meta">
+      <span class="read-time">~7 min read</span>
+      <span>Interview Prep</span>
+      <span class="arrow">→</span>
+    </div>
+  </a>
+
+  <a href="python-tips.html" class="blog-item">
+    <div>
+      <div class="blog-item-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Beginners</span>
+        <span class="tag">Clean Code</span>
+      </div>
+      <div class="blog-item-title">Python Tips Every Beginner Wishes They Knew Earlier</div>
+      <div class="blog-item-sub">Small habits and built-in features that make your Python cleaner, faster, and more Pythonic</div>
+    </div>
+    <div class="blog-item-meta">
+      <span class="read-time">~6 min read</span>
+      <span>Python</span>
+      <span class="arrow">→</span>
+    </div>
+  </a>
+
+</div>
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>
