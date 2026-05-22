@@ -9,6 +9,14 @@
 </head>
 <body>
 
+  <!-- VIDEO BACKGROUND -->
+<div class="video-bg-wrap">
+  <video autoplay muted loop playsinline class="video-bg">
+    <source src="assets/bg-video.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
 <!-- NAVIGATION -->
 <nav>
   <div class="nav-logo">SV</div>
@@ -28,26 +36,38 @@
 <!-- HERO -->
 <section id="hero">
   <p class="hero-tag">// Engineer. Researcher. Zero Mediocrity.</p>
-  <h1 class="hero-name">
-    Sanskruti<br>
-    <span class="highlight">Varade.</span>
-  </h1>
-  <p class="hero-sub">
-    Fast builder. Sharp thinker. Zero tolerance for mediocrity.
-    I craft software that's clean by design and secure by obsession.
-    The future is being assembled — fewer lines than you'd expect,
-    <strong>more impact than you'd imagine.</strong>
-  </p>
-  <div class="hero-badges">
-    <span class="badge">Python & AI/ML</span>
-    <span class="badge">Full-Stack</span>
-    <span class="badge">Cybersecurity</span>
-    <span class="badge">Published Researcher</span>
-    <span class="badge">RTCSA 2026</span>
-  </div>
-  <div class="hero-cta">
-    <a href="#projects" class="btn-primary">View Projects</a>
-    <a href="#contact" class="btn-secondary">Get In Touch</a>
+  <div class="hero-main">
+    <div class="hero-text">
+      <h1 class="hero-name">
+        Sanskruti<br>
+        <span class="highlight">Varade.</span>
+      </h1>
+      <p class="hero-sub">
+        Fast builder. Sharp thinker. Zero tolerance for mediocrity.
+        I craft software that's clean by design and secure by obsession.
+        The future is being assembled — fewer lines than you'd expect,
+        <strong>more impact than you'd imagine.</strong>
+      </p>
+      <div class="hero-badges">
+        <span class="badge">Python & AI/ML</span>
+        <span class="badge">Full-Stack</span>
+        <span class="badge">Cybersecurity</span>
+        <span class="badge">Published Researcher</span>
+        <span class="badge">RTCSA 2026</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <div class="hero-photo-inner">
+          <img src="assets/img3.jpg" alt="Sanskruti Varade" class="hero-photo">
+        </div>
+      </div>
+      <div class="hero-photo-glow"></div>
+    </div>
   </div>
 </section>
 
@@ -263,22 +283,29 @@
       </div>
     </div>
     <div class="project-card">
-      <div class="project-tier">★ Flagship — Full Stack · In Progress</div>
-      <h3 class="project-title">Full-Stack Web Application</h3>
-      <p class="project-desc">End-to-end product delivery — REST API design, JWT authentication, responsive UI, and MongoDB backend. Targeting production deployment on Vercel by Jun 2026.</p>
-      <div class="project-stack">
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">Next.js</span>
-        <span class="stack-tag">TypeScript</span>
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">Express</span>
-        <span class="stack-tag">MongoDB</span>
-        <span class="stack-tag">Tailwind CSS</span>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/enveeee" class="proj-link" target="_blank">→ GitHub</a>
-      </div>
-    </div>
+  <div class="project-tier">★ Flagship — Full Stack · AI · Real-Time</div>
+  <h3 class="project-title">AI-Powered Real-Time Chat App</h3>
+  <p class="project-desc">
+    Slack-like messaging platform with rooms, threads, and an @ai bot 
+    powered by Claude API. Real-time messaging via Socket.io, 
+    JWT auth with NextAuth, PostgreSQL + Prisma backend, 
+    and a live AI assistant that responds in chat.
+  </p>
+  <div class="project-stack">
+    <span class="stack-tag">Next.js</span>
+    <span class="stack-tag">TypeScript</span>
+    <span class="stack-tag">Socket.io</span>
+    <span class="stack-tag">Node.js</span>
+    <span class="stack-tag">PostgreSQL</span>
+    <span class="stack-tag">Prisma</span>
+    <span class="stack-tag">NextAuth</span>
+    <span class="stack-tag">Claude API</span>
+  </div>
+  <div class="project-links">
+    <a href="https://github.com/enveeee" class="proj-link" target="_blank">→ GitHub</a>
+    <a href="#" class="proj-link" target="_blank">→ Live Demo</a>
+  </div>
+</div>
   </div>
   <div class="projects-grid reveal">
     <div class="project-mini">
@@ -343,7 +370,7 @@
       <div class="timeline-date">2024 — 2026</div>
       <div class="timeline-title">Master of Computer Science</div>
       <div class="timeline-company">Savitribai Phule Pune University</div>
-      <div class="timeline-desc">Research: Generative AI for Cybersecurity — Intelligent Honeypots. Published and presented at RTCSA 2026 International Conference.</div>
+      <div class="timeline-desc">Research: Generative AI for Cybersecurity — Intelligent Honeypots. Published and presented at RTCSA 2026 Conference.</div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot"></div>
@@ -386,10 +413,61 @@
   </div>
 </section>
 
+<!-- INTERVIEW MATERIALS -->
+<section id="interview">
+  <div class="reveal">
+    <p class="section-label">// 08. interview prep</p>
+    <h2 class="section-title">Interview Materials</h2>
+    <div class="divider"></div>
+    <p class="interview-sub">Resources I've built and compiled to prepare for FAANG-level interviews — free for anyone to use.</p>
+  </div>
+
+  <div class="interview-grid reveal">
+  <div class="interview-card">
+    <div class="interview-icon">💬</div>
+    <h3 class="interview-title">Behavioral Interview Guide</h3>
+    <p class="interview-desc">STAR framework answers to the most common behavioral questions — leadership, ownership, conflict, failure, and why this company.</p>
+    <ul class="interview-list">
+      <li>✓ Leadership & Ownership</li>
+      <li>✓ Conflict & Collaboration</li>
+      <li>✓ Failure & Growth</li>
+      <li>✓ Why This Company?</li>
+    </ul>
+    <a href="blog/behavioral-guide.html" class="interview-link">→ View Guide</a>
+  </div>
+
+  <div class="interview-card">
+    <div class="interview-icon">⚡</div>
+    <h3 class="interview-title">DSA Problem Walkthroughs</h3>
+    <p class="interview-desc">Pattern-first walkthroughs — not just solutions but the full thinking process from brute force to optimal with Python code.</p>
+    <ul class="interview-list">
+      <li>✓ Arrays & Hashing</li>
+      <li>✓ Sliding Window</li>
+      <li>✓ Dynamic Programming</li>
+      <li>✓ Trees & Graphs</li>
+    </ul>
+    <a href="blog/dsa-walkthroughs.html" class="interview-link">→ View Walkthroughs</a>
+  </div>
+
+  <div class="interview-card">
+    <div class="interview-icon">🏗️</div>
+    <h3 class="interview-title">System Design Notes</h3>
+    <p class="interview-desc">REST APIs, databases, caching strategies, and scalability patterns — explained the way engineers actually think about tradeoffs.</p>
+    <ul class="interview-list">
+      <li>✓ REST API Design</li>
+      <li>✓ SQL vs NoSQL</li>
+      <li>✓ Caching Strategies</li>
+      <li>✓ Scalability Patterns</li>
+    </ul>
+    <a href="blog/system-design.html" class="interview-link">→ View Notes</a>
+  </div>
+</div>
+</section>
+
 <!-- BLOG -->
 <section id="blog">
   <div class="reveal">
-    <p class="section-label">// 08. blog</p>
+    <p class="section-label">// 09. blog</p>
     <h2 class="section-title">Writing & Insights</h2>
     <div class="divider"></div>
     <p class="blog-intro">I write about Cybersecurity, AI/ML, Python, and software engineering — topics I actually build, not just read about.</p>
@@ -431,14 +509,94 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="reveal">
-    <p class="section-label">// 09. contact</p>
+    <p class="section-label">// 10. contact</p>
     <h2 class="section-title">Let's Build Something</h2>
-    <p class="contact-sub">Open to internships, full-time roles, collaborations, and interesting conversations. Available from mid-2026.</p>
+    <div class="divider"></div>
   </div>
-  <div class="contact-links reveal">
-    <a href="mailto:sanskrutivarade@gmail.com" class="contact-link">✉ Email</a>
-    <a href="https://linkedin.com/in/varades" class="contact-link" target="_blank">LinkedIn</a>
-    <a href="https://github.com/enveeee" class="contact-link" target="_blank">⌥ GitHub</a>
+
+  <div class="contact-grid reveal">
+
+    <div class="contact-left">
+      <p class="contact-sub">Open to internships, full-time roles, collaborations, and interesting conversations. Available from mid-2026.</p>
+
+      <div class="contact-info-list">
+        <a href="mailto:sanskrutivarade@gmail.com" class="contact-info-item">
+          <span class="cii-icon">✉</span>
+          <div>
+            <div class="cii-label">Email</div>
+            <div class="cii-value">sanskrutivarade@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/varades" target="_blank" class="contact-info-item">
+          <span class="cii-icon">in</span>
+          <div>
+            <div class="cii-label">LinkedIn</div>
+            <div class="cii-value">linkedin.com/in/varades</div>
+          </div>
+        </a>
+        <a href="https://github.com/enveeee" target="_blank" class="contact-info-item">
+          <span class="cii-icon">⌥</span>
+          <div>
+            <div class="cii-label">GitHub</div>
+            <div class="cii-value">github.com/enveeee</div>
+          </div>
+        </a>
+        <div class="contact-info-item">
+          <span class="cii-icon">📍</span>
+          <div>
+            <div class="cii-label">Location</div>
+            <div class="cii-value">Nashik, India</div>
+          </div>
+        </div>
+      </div>
+
+     <div class="social-row">
+  <a href="https://linkedin.com/in/varades" target="_blank" class="social-card">
+    <span>in</span>LinkedIn
+  </a>
+  <a href="https://github.com/enveeee" target="_blank" class="social-card">
+    <span>⌥</span>GitHub
+  </a>
+  <a href="mailto:sanskrutivarade@gmail.com" class="social-card">
+    <span>✉</span>Email
+  </a>
+  <a href="https://twitter.com/https://x.com/iam_Nidh" target="_blank" class="social-card">
+    <span>𝕏</span>Twitter
+  </a>
+  <a href="https://instagram.com/https://www.instagram.com/tht.enveee_?igsh=MWMweG55ZTcyYzRjaw==" target="_blank" class="social-card">
+    <span>◎</span>Instagram
+  </a>
+  <a href="https://enveeee.github.io" target="_blank" class="social-card">
+    <span>🌐</span>Website
+  </a>
+  <a href="assets/cv.pdf" download class="social-card">
+    <span>↓</span>Resume
+  </a>
+</div>
+    </div>
+
+    <div class="contact-right">
+      <h3 class="contact-form-title">Send a Message</h3>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name *" required class="form-input" id="formName">
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Your Email *" required class="form-input" id="formEmail">
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Subject" class="form-input" id="formSubject">
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Your Message *" required class="form-textarea" id="formMessage" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn-primary form-submit">
+          Send Message →
+        </button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+
   </div>
 </section>
 

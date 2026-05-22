@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Design Fundamentals — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810; --purple: #a855f7; --purple-dim: #7c3aed;
+      --cyan: #22d3ee; --white: #f0f0ff; --gray: #8888aa;
+      --glass: rgba(255,255,255,0.04); --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 4rem; display: flex;
+      justify-content: space-between; align-items: center;
+      background: rgba(8,8,16,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--purple); }
+    article { max-width: 720px; margin: 0 auto; padding: 10rem 2rem 8rem; }
+    .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      padding: 0.25rem 0.7rem; background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.15); border-radius: 3px;
+      color: var(--purple); letter-spacing: 0.05em;
+    }
+    .post-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .post-subtitle { font-size: 1.1rem; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem; }
+    .post-meta {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray);
+      letter-spacing: 0.08em; padding-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border); margin-bottom: 3rem;
+    }
+    .post-meta span { color: var(--cyan); }
+    .post-body h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+    .post-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 1.8rem 0 0.6rem; color: var(--purple); }
+    .post-body p { font-size: 1rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; }
+    .post-body strong { color: var(--white); font-weight: 500; }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--gray); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+    .post-body li { margin-bottom: 0.4rem; }
+    .post-body code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: rgba(168,85,247,0.1); padding: 0.15rem 0.4rem;
+      border-radius: 3px; color: var(--cyan);
+    }
+    .post-body pre {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+      border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0;
+    }
+    .post-body pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.6; color: var(--white); }
+    .concept-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 12px; padding: 1.5rem; margin: 1rem 0;
+    }
+    .concept-card h3 { margin-top: 0; }
+    .tradeoff {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;
+    }
+    .tradeoff-side {
+      background: rgba(255,255,255,0.02); border-radius: 8px; padding: 1rem;
+    }
+    .tradeoff-side.pro { border-left: 2px solid var(--cyan); }
+    .tradeoff-side.con { border-left: 2px solid var(--purple); }
+    .tradeoff-label {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .tradeoff-side.pro .tradeoff-label { color: var(--cyan); }
+    .tradeoff-side.con .tradeoff-label { color: var(--purple); }
+    .tradeoff-side ul { margin: 0; font-size: 0.82rem; }
+    .interview-tip {
+      background: rgba(168,85,247,0.06); border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1.5rem 0;
+    }
+    .tip-label {
+      font-family: var(--font-mono); font-size: 0.6rem; color: var(--purple);
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .interview-tip p { margin-bottom: 0; font-size: 0.88rem; }
+    .steps-list { list-style: none; margin: 1rem 0; padding: 0; }
+    .steps-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.92rem; color: var(--gray);
+    }
+    .step-num {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--purple);
+      background: rgba(168,85,247,0.1); border-radius: 4px;
+      padding: 0.2rem 0.5rem; flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .post-divider { width: 40px; height: 1px; background: var(--purple); margin: 2.5rem 0; }
+    .post-footer {
+      margin-top: 4rem; padding-top: 2rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .back-link {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--purple);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .back-link:hover { opacity: 0.7; }
+    .connect-links { display: flex; gap: 1rem; }
+    .connect-link {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray);
+      text-decoration: none; border: 1px solid var(--glass-border);
+      padding: 0.4rem 0.9rem; border-radius: 4px; transition: all 0.3s;
+    }
+    .connect-link:hover { border-color: var(--purple); color: var(--purple); }
+    footer {
+      text-align: center; padding: 2rem; border-top: 1px solid var(--glass-border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray);
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 2rem; }
+      article { padding: 8rem 1.5rem 4rem; }
+      .tradeoff { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="../index.html#interview" class="nav-back">← Interview Materials</a>
+</nav>
+
+<article>
+  <div class="post-tags">
+    <span class="tag">System Design</span>
+    <span class="tag">FAANG Prep</span>
+    <span class="tag">Backend</span>
+    <span class="tag">Architecture</span>
+  </div>
+  <h1 class="post-title">System Design Fundamentals — What You Actually Need to Know</h1>
+  <p class="post-subtitle">REST APIs, databases, caching, and scalability — explained the way engineers actually think about them</p>
+  <div class="post-meta">Sanskruti Varade · <span>Interview Prep</span> · ~9 min read</div>
+
+  <div class="post-body">
+    <p>System design interviews are open-ended by design. There's no single correct answer — the interviewer wants to see how you think about tradeoffs, not whether you've memorized a template.</p>
+    <p>These notes cover the core concepts that appear in almost every system design interview, with focus on understanding <strong>why each decision exists</strong>, not just what to say.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>REST API Design</h2>
+    <p>A REST API is a contract between your backend and anything that consumes it. Good API design makes that contract clear, consistent, and resilient to change.</p>
+
+    <h3>Resource-based URLs</h3>
+    <p>URLs identify resources, not actions. Verbs belong in HTTP methods, not URLs.</p>
+    <pre><code># Wrong
+GET /getUser?id=42
+POST /createPost
+
+# Right
+GET /users/42
+POST /posts</code></pre>
+
+    <h3>HTTP Methods → CRUD</h3>
+    <ul>
+      <li><code>GET</code> — read, never modifies state</li>
+      <li><code>POST</code> — create a new resource</li>
+      <li><code>PUT / PATCH</code> — update (PUT replaces entirely, PATCH updates partially)</li>
+      <li><code>DELETE</code> — remove</li>
+    </ul>
+
+    <h3>Status Codes</h3>
+    <ul>
+      <li><code>200</code> — OK</li>
+      <li><code>201</code> — Created</li>
+      <li><code>400</code> — Bad Request (client error)</li>
+      <li><code>401</code> — Unauthorized</li>
+      <li><code>403</code> — Forbidden</li>
+      <li><code>404</code> — Not Found</li>
+      <li><code>500</code> — Internal Server Error</li>
+    </ul>
+
+    <div class="interview-tip">
+      <div class="tip-label">Interview Signal</div>
+      <p>Always version your API from day one. <code>/api/v1/users</code> means you can introduce <code>/api/v2/users</code> later without breaking existing clients.</p>
+    </div>
+
+    <div class="post-divider"></div>
+
+    <h2>Database Modeling</h2>
+    <p>The first decision in any system design: <strong>relational or non-relational?</strong></p>
+
+    <div class="tradeoff">
+      <div class="tradeoff-side pro">
+        <div class="tradeoff-label">SQL — PostgreSQL / MySQL</div>
+        <ul>
+          <li>Clear structure & relationships</li>
+          <li>ACID transactions needed</li>
+          <li>Schema known upfront</li>
+          <li>Complex JOINs required</li>
+        </ul>
+      </div>
+      <div class="tradeoff-side con">
+        <div class="tradeoff-label">NoSQL — MongoDB / Redis</div>
+        <ul>
+          <li>Unstructured / varying data</li>
+          <li>Horizontal scalability needed</li>
+          <li>Speed over strict consistency</li>
+          <li>Simple known access patterns</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>Most real systems use both. A social platform might use PostgreSQL for user accounts, Redis for session caching, and a document store for user-generated content.</p>
+
+    <h3>Normalization vs Denormalization</h3>
+    <p>Normalize for write-heavy systems where consistency matters. Denormalize for read-heavy systems where query speed dominates.</p>
+
+    <h3>Indexing</h3>
+    <p>An index makes lookups faster at the cost of slower writes and extra storage. Index columns you filter or sort by frequently. <strong>Never index everything</strong> — the overhead compounds.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>Caching Strategies</h2>
+
+    <div class="concept-card">
+      <h3>Cache-Aside (Lazy Loading)</h3>
+      <p>Check cache first. On miss, fetch from DB, populate cache, return result. Most common pattern. Simple to implement. Stale data possible between TTL refreshes.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Write-Through</h3>
+      <p>Every write goes to cache and DB simultaneously. Cache always current. Higher write latency but reads are always fresh.</p>
+    </div>
+
+    <div class="concept-card">
+      <h3>Write-Back (Write-Behind)</h3>
+      <p>Writes go to cache immediately, DB updated asynchronously. Fastest writes but risk of data loss if cache goes down before async write completes.</p>
+    </div>
+
+    <h3>Eviction Policies</h3>
+    <ul>
+      <li><strong>LRU</strong> — evict whatever was accessed longest ago</li>
+      <li><strong>LFU</strong> — evict whatever is accessed least often</li>
+      <li><strong>TTL</strong> — evict after a fixed time period</li>
+    </ul>
+
+    <div class="post-divider"></div>
+
+    <h2>Scalability Patterns</h2>
+
+    <div class="tradeoff">
+      <div class="tradeoff-side pro">
+        <div class="tradeoff-label">Vertical Scaling</div>
+        <ul>
+          <li>More CPU/RAM on one server</li>
+          <li>Simple to implement</li>
+          <li>Hard ceiling exists</li>
+          <li>Single point of failure</li>
+        </ul>
+      </div>
+      <div class="tradeoff-side con">
+        <div class="tradeoff-label">Horizontal Scaling</div>
+        <ul>
+          <li>Add more servers</li>
+          <li>Theoretically unlimited</li>
+          <li>Requires load balancer</li>
+          <li>More operational complexity</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Load Balancing Strategies</h3>
+    <ul>
+      <li><strong>Round robin</strong> — requests distributed sequentially</li>
+      <li><strong>Least connections</strong> — route to server with fewest active connections</li>
+      <li><strong>Consistent hashing</strong> — same user always hits the same server</li>
+    </ul>
+
+    <h3>Database Scaling</h3>
+    <p><strong>Read replicas:</strong> One primary handles writes, multiple replicas handle reads. Effective for read-heavy workloads. Replication lag means replicas may be slightly behind.</p>
+    <p><strong>Sharding:</strong> Partition data across multiple DB instances. Dramatically increases write capacity. Adds significant operational complexity.</p>
+
+    <h3>Message Queues</h3>
+    <p>When two services need to communicate but don't need an immediate response — use a queue. Service A publishes, Service B processes asynchronously. Improves resilience and enables horizontal scaling of consumers. RabbitMQ and Apache Kafka are standard examples.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>How to Structure a System Design Answer</h2>
+
+    <ul class="steps-list">
+      <li>
+        <span class="step-num">01</span>
+        <div><strong style="color:var(--white)">Clarify requirements (2–3 min)</strong><br>Functional: what does it do? Non-functional: scale, latency, consistency vs availability.</div>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <div><strong style="color:var(--white)">Estimate scale (1–2 min)</strong><br>DAU, read/write ratio, storage needs. This determines if you need caching, sharding, CDN.</div>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <div><strong style="color:var(--white)">High-level design (5 min)</strong><br>Draw main components: client, API gateway, services, database, cache. Don't go deep yet.</div>
+      </li>
+      <li>
+        <span class="step-num">04</span>
+        <div><strong style="color:var(--white)">Deep dive into components (10–15 min)</strong><br>Interviewer steers you. Discuss specific tradeoffs — SQL vs NoSQL, cache strategy, consistency model.</div>
+      </li>
+      <li>
+        <span class="step-num">05</span>
+        <div><strong style="color:var(--white)">Bottlenecks & tradeoffs (3–5 min)</strong><br>What breaks first at scale? What did you sacrifice for simplicity?</div>
+      </li>
+    </ul>
+
+    <div class="interview-tip">
+      <div class="tip-label">The Real Evaluation</div>
+      <p>The interviewer is evaluating whether you think like an engineer who has shipped systems — not whether you've memorized a framework. Tradeoffs matter more than perfect answers.</p>
+    </div>
+  </div>
+
+  <div class="post-footer">
+    <a href="../index.html#interview" class="back-link">← Interview Materials</a>
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/varades" class="connect-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/enveeee" class="connect-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</article>
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>

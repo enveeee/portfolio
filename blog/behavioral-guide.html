@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behavioral Interview Guide — Sanskruti Varade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080810; --purple: #a855f7; --purple-dim: #7c3aed;
+      --cyan: #22d3ee; --white: #f0f0ff; --gray: #8888aa;
+      --glass: rgba(255,255,255,0.04); --glass-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 4rem; display: flex;
+      justify-content: space-between; align-items: center;
+      background: rgba(8,8,16,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-back {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--purple); }
+    article { max-width: 720px; margin: 0 auto; padding: 10rem 2rem 8rem; }
+    .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      padding: 0.25rem 0.7rem; background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.15); border-radius: 3px;
+      color: var(--purple); letter-spacing: 0.05em;
+    }
+    .post-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .post-subtitle { font-size: 1.1rem; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem; }
+    .post-meta {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray);
+      letter-spacing: 0.08em; padding-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border); margin-bottom: 3rem;
+    }
+    .post-meta span { color: var(--cyan); }
+    .post-body h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--white); }
+    .post-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.6rem; color: var(--purple); }
+    .post-body p { font-size: 1rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; }
+    .post-body strong { color: var(--white); font-weight: 500; }
+    .post-body em { color: var(--cyan); font-style: normal; }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--gray); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+    .post-body li { margin-bottom: 0.4rem; }
+    .post-body code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: rgba(168,85,247,0.1); padding: 0.15rem 0.4rem;
+      border-radius: 3px; color: var(--cyan);
+    }
+    .star-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 2rem; margin: 1.5rem 0;
+      border-left: 3px solid var(--purple);
+    }
+    .star-card h3 { margin-top: 0; }
+    .star-label {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.4rem; display: block;
+    }
+    .key-signal {
+      background: rgba(34,211,238,0.06); border: 1px solid rgba(34,211,238,0.15);
+      border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1rem;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+    .post-divider { width: 40px; height: 1px; background: var(--purple); margin: 2.5rem 0; }
+    .post-footer {
+      margin-top: 4rem; padding-top: 2rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .back-link {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--purple);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .back-link:hover { opacity: 0.7; }
+    .connect-links { display: flex; gap: 1rem; }
+    .connect-link {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray);
+      text-decoration: none; border: 1px solid var(--glass-border);
+      padding: 0.4rem 0.9rem; border-radius: 4px; transition: all 0.3s;
+    }
+    .connect-link:hover { border-color: var(--purple); color: var(--purple); }
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--glass-border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray);
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+    @media (max-width: 768px) { nav { padding: 1rem 2rem; } article { padding: 8rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">SV</a>
+  <a href="../index.html#interview" class="nav-back">← Interview Materials</a>
+</nav>
+
+<article>
+  <div class="post-tags">
+    <span class="tag">Behavioral</span>
+    <span class="tag">FAANG Prep</span>
+    <span class="tag">STAR Framework</span>
+    <span class="tag">Interview</span>
+  </div>
+  <h1 class="post-title">Behavioral Interview Guide — STAR Framework Answers for FAANG</h1>
+  <p class="post-subtitle">Not generic advice — actual structured answers to the questions that show up in every interview</p>
+  <div class="post-meta">Sanskruti Varade · <span>Interview Prep</span> · ~8 min read</div>
+
+  <div class="post-body">
+    <p>Behavioral interviews trip up strong engineers more than technical rounds do. Not because the questions are hard — but because most people haven't thought carefully about how to tell their own story.</p>
+    <p>Every answer here follows the <strong>STAR framework: Situation, Task, Action, Result.</strong> The goal isn't to memorize scripts — it's to build a mental library of your own experiences, structured so you can retrieve and adapt them under pressure.</p>
+
+    <div class="post-divider"></div>
+
+    <h2>Leadership & Ownership</h2>
+
+    <div class="star-card">
+      <h3>"Tell me about a time you took ownership of a project."</h3>
+      <p><em>S:</em> During my internship at Codec Technologies, our team was building an AI/ML pipeline but there was no clear documentation of the data preprocessing steps. New team members kept asking the same questions and onboarding was slow.</p>
+      <p><em>T:</em> Nobody was assigned to fix this. I decided to take it on myself alongside my regular work.</p>
+      <p><em>A:</em> I interviewed senior team members, documented the entire pipeline step by step, and built an internal reference guide with code snippets and common error fixes. I then walked two new interns through it.</p>
+      <p><em>R:</em> Onboarding time for new members dropped noticeably. My manager mentioned it in my Letter of Recommendation as an example of initiative beyond my assigned scope.</p>
+      <div class="key-signal">→ Key signal: You don't wait to be asked. You see a gap and fill it.</div>
+    </div>
+
+    <div class="star-card">
+      <h3>"Describe a time you led a project without formal authority."</h3>
+      <p><em>S:</em> For my research paper "Building Intelligent Honeypots to Trap Hackers," I was working alongside two professors — I had no authority to direct anything, but the presentation preparation fell largely on me.</p>
+      <p><em>T:</em> I needed to coordinate slide content, speech timing, and Q&A preparation while managing my own academic workload.</p>
+      <p><em>A:</em> I created a structured timeline, drafted the full 13-slide deck, iterated on the speech until it hit the right length, and prepared anticipated questions. I proactively shared drafts for feedback rather than waiting to be reviewed.</p>
+      <p><em>R:</em> The paper was successfully presented at RTCSA 2026. The collaboration with both professors remained strong throughout.</p>
+      <div class="key-signal">→ Key signal: Leadership is about coordination and accountability, not title.</div>
+    </div>
+
+    <div class="post-divider"></div>
+
+    <h2>Conflict & Collaboration</h2>
+
+    <div class="star-card">
+      <h3>"Tell me about a time you disagreed with a teammate or manager."</h3>
+      <p><em>S:</em> During a web development project, a senior developer wanted to use a heavyweight framework for a feature I felt could be built much more simply — adding unnecessary complexity.</p>
+      <p><em>T:</em> I needed to raise my concern without seeming dismissive of their experience.</p>
+      <p><em>A:</em> Instead of arguing in the group meeting, I prepared a short written comparison — both approaches, their tradeoffs, estimated implementation time, and maintenance cost. I shared it privately first and framed it as wanting to make sure we'd considered alternatives.</p>
+      <p><em>R:</em> We had a productive discussion and landed on a middle-ground approach. The senior developer later said they appreciated that I came with data rather than just an opinion.</p>
+      <div class="key-signal">→ Key signal: Disagreement handled professionally, with evidence, not ego.</div>
+    </div>
+
+    <div class="star-card">
+      <h3>"Give an example of collaborating with someone whose working style was very different."</h3>
+      <p><em>S:</em> During a group academic project, I tend to work in structured sprints with early drafts — my teammate preferred to work close to deadlines and revise heavily at the end.</p>
+      <p><em>T:</em> We had to produce a joint deliverable with a hard submission deadline.</p>
+      <p><em>A:</em> Rather than forcing my approach, I proposed a split — I'd handle sections that benefited from early drafting, they'd handle sections needing more synthesis at the end. We set one shared checkpoint midway.</p>
+      <p><em>R:</em> We submitted on time with a cohesive final output. Neither of us felt our process was being overridden.</p>
+      <div class="key-signal">→ Key signal: Adaptability and respect for different working styles.</div>
+    </div>
+
+    <div class="post-divider"></div>
+
+    <h2>Failure & Growth</h2>
+
+    <div class="star-card">
+      <h3>"Tell me about a time you failed. What did you learn?"</h3>
+      <p><em>S:</em> Early in my FAANG preparation, I was grinding LeetCode randomly — no pattern focus, no timed practice, just solving whatever appeared next.</p>
+      <p><em>T:</em> I was targeting FAANG-level interviews and needed to be interview-ready.</p>
+      <p><em>A:</em> After several weeks I realized I wasn't retaining patterns. I stopped, restructured my approach around pattern recognition (sliding window, DP, graphs), added timed mock sessions, and started writing out my thought process before coding.</p>
+      <p><em>R:</em> My problem-solving consistency improved significantly. The restructured approach is what I now document in my DSA walkthroughs.</p>
+      <div class="key-signal">→ Key signal: Self-awareness, course correction, and turning failure into a system.</div>
+    </div>
+
+    <div class="star-card">
+      <h3>"Describe a situation where you made a mistake that impacted others."</h3>
+      <p><em>S:</em> During my internship at Infinity Techno Solutions, I pushed a configuration change to a shared development environment without fully checking its downstream effects.</p>
+      <p><em>T:</em> The change broke a feature another team member was actively testing, costing them time.</p>
+      <p><em>A:</em> I acknowledged the mistake immediately, helped them restore their environment, and documented what I'd changed and why. I also added a personal checklist for any future environment changes.</p>
+      <p><em>R:</em> The issue was resolved within the hour. My teammate appreciated the transparency. I haven't made the same mistake since.</p>
+      <div class="key-signal">→ Key signal: Ownership without deflection, and a concrete fix not just an apology.</div>
+    </div>
+
+    <div class="post-divider"></div>
+
+    <h2>Why This Company?</h2>
+    <p>This question is about fit, not flattery. A weak answer praises the company generically. A strong answer connects their specific work to your specific interests.</p>
+    <p><strong>Framework for answering:</strong></p>
+    <ul>
+      <li>Name something specific about their technical work or product direction</li>
+      <li>Connect it to something you've actually built or researched</li>
+      <li>Express what you want to contribute — not just what you want to gain</li>
+    </ul>
+    <div class="star-card">
+      <span class="star-label">Example — for a company working on AI infrastructure</span>
+      <p>"I've been working at the intersection of AI and cybersecurity — building systems where LLMs need to be robust against adversarial inputs. The work your team is doing on [specific product/research] is directly relevant to problems I've been thinking about. I want to be in an environment where that kind of work is the baseline, not the exception."</p>
+      <div class="key-signal">→ Personalize this for each company. Generic enthusiasm is easy to spot and easy to discount.</div>
+    </div>
+
+    <div class="post-divider"></div>
+
+    <h2>Final Advice</h2>
+    <p>Keep a running document of 8–10 strong experiences from your life — internships, projects, research, academic work. Each one should be usable across multiple question types.</p>
+    <p>Interviewers hear hundreds of vague answers about "working in a team" and "overcoming challenges." <strong>Specific details — a real project name, a real outcome, a real number — are what make answers stick.</strong></p>
+  </div>
+
+  <div class="post-footer">
+    <a href="../index.html#interview" class="back-link">← Interview Materials</a>
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/varades" class="connect-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/enveeee" class="connect-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</article>
+<footer>Designed & built by Sanskruti Varade · 2026</footer>
+</body>
+</html>
